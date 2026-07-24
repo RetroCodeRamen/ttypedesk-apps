@@ -1,0 +1,28 @@
+{
+  "apps": [
+    {
+      "id": "carbonyl-internet",
+      "name": "Internet",
+      "description": "Terminal Chromium browser (carbonyl) via nvm+npm. Adds Internet (Bing) and Go To… to Start ▸ Programs.",
+      "icon": "🌐",
+      "detect": { "which": "carbonyl", "paths": ["~/.local/bin/carbonyl"] },
+      "install": { "script": "apps/carbonyl/install.sh" },
+      "register": [
+        {
+          "id": "appstore-carbonyl-browser",
+          "name": "Internet",
+          "command": "carbonyl --no-sandbox https://www.bing.com",
+          "icon": "🌐",
+          "menu": "programs"
+        },
+        {
+          "id": "appstore-carbonyl-goto",
+          "name": "Go To…",
+          "command": "read -p \"Go to: \" u; if [ -z \"$u\" ]; then echo \"No URL entered.\"; exit 1; fi; case \"$u\" in http://*|https://*) ;; *) u=\"https://$u\";; esac; exec carbonyl --no-sandbox \"$u\"",
+          "icon": "🔗",
+          "menu": "programs"
+        }
+      ]
+    }
+  ]
+}
