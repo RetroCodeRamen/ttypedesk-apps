@@ -23,6 +23,23 @@
           "menu": "programs"
         }
       ]
+    },
+    {
+      "id": "browsh-firefox",
+      "name": "Firefox",
+      "description": "Text-mode web browser (browsh) running in a Docker container, badged as Firefox because it's funnier that way. Installs Docker if it's missing.",
+      "icon": "🦊",
+      "detect": { "which": "browsh", "paths": ["~/.local/bin/browsh"] },
+      "install": { "script": "apps/browsh/install.sh" },
+      "register": [
+        {
+          "id": "appstore-browsh-firefox",
+          "name": "Firefox",
+          "command": "browsh",
+          "icon": "🦊",
+          "menu": "programs"
+        }
+      ]
     }
   ]
 }
