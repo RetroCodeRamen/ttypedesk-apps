@@ -91,6 +91,244 @@
           "menu": "programs"
         }
       ]
+    },
+    {
+      "id": "balatrotui",
+      "name": "BalatroTUI",
+      "description": "Rust clone of Balatro (poker-meets-roguelike deckbuilder) for the terminal. Builds from source via cargo/rustup — the upstream project is still WIP, no prebuilt binaries exist yet.",
+      "icon": "🃏",
+      "detect": { "which": "balatro_tui", "paths": ["~/.cargo/bin/balatro_tui"] },
+      "install": { "script": "apps/balatrotui/install.sh" },
+      "register": [
+        {
+          "id": "appstore-balatrotui",
+          "name": "BalatroTUI",
+          "command": "balatro_tui",
+          "icon": "🃏",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "gameboy",
+      "name": "GameBoy",
+      "description": "PHP-based Game Boy emulator for the terminal. Bring your own legally-obtained ROM — nothing is downloaded for you.",
+      "icon": "🎮",
+      "detect": { "which": "php-gameboy" },
+      "install": { "script": "apps/gameboy/install.sh" },
+      "register": [
+        {
+          "id": "appstore-gameboy",
+          "name": "GameBoy",
+          "command": "read -e -p \"Path to .gb/.gbc ROM file: \" r; if [ -z \"$r\" ]; then echo \"No ROM path entered.\"; exit 1; fi; if [ ! -f \"$r\" ]; then echo \"File not found: $r\"; exit 1; fi; exec php-gameboy \"$r\"",
+          "icon": "🎮",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "chess-tui",
+      "name": "Chess",
+      "description": "Terminal chess — local two-player, any UCI engine (e.g. Stockfish), or Lichess online play.",
+      "icon": "♟️",
+      "detect": { "which": "chess-tui", "paths": ["~/.cargo/bin/chess-tui"] },
+      "install": { "script": "apps/chess-tui/install.sh" },
+      "register": [
+        {
+          "id": "appstore-chess",
+          "name": "Chess",
+          "command": "chess-tui",
+          "icon": "♟️",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "unipac",
+      "name": "Pacman",
+      "description": "Unicode-powered Pac-Man for the terminal — ghost AI, multiple mazes, sound. Builds from source via cargo/rustup.",
+      "icon": "👻",
+      "detect": { "paths": ["~/.local/share/ttypedesk-apps/unipac/target/release/rspacman"] },
+      "install": { "script": "apps/unipac/install.sh" },
+      "register": [
+        {
+          "id": "appstore-pacman",
+          "name": "Pacman",
+          "command": "cd \"$HOME/.local/share/ttypedesk-apps/unipac\" && exec ./target/release/rspacman",
+          "icon": "👻",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "aerc",
+      "name": "Mail",
+      "description": "Terminal email client (IMAP, JMAP, Maildir, Notmuch, PGP...). Walks you through adding an account on first run — nothing is pre-configured.",
+      "icon": "📧",
+      "detect": { "which": "aerc" },
+      "install": { "script": "apps/aerc/install.sh" },
+      "register": [
+        {
+          "id": "appstore-mail",
+          "name": "Mail",
+          "command": "aerc",
+          "icon": "📧",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "endcord",
+      "name": "Discord",
+      "description": "Third-party Discord client for the terminal. WARNING (from the endcord project itself): using a third-party Discord client is against Discord's Terms of Service and may get your account banned — use at your own risk.",
+      "icon": "💬",
+      "detect": { "which": "endcord", "paths": ["~/.local/bin/endcord"] },
+      "install": { "script": "apps/endcord/install.sh" },
+      "register": [
+        {
+          "id": "appstore-discord",
+          "name": "Discord",
+          "command": "endcord",
+          "icon": "💬",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "matcha",
+      "name": "Matcha Mail",
+      "description": "Modern terminal email client (Go, Bubble Tea) with a plugin marketplace. Walks you through adding an account on first run — nothing is pre-configured.",
+      "icon": "🍵",
+      "detect": { "which": "matcha", "paths": ["~/.local/bin/matcha"] },
+      "install": { "script": "apps/matcha/install.sh" },
+      "register": [
+        {
+          "id": "appstore-matcha-mail",
+          "name": "Matcha Mail",
+          "command": "matcha",
+          "icon": "🍵",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "tuix",
+      "name": "Monitor Config",
+      "description": "Manage screen/monitor layout from the terminal (xrandr-based). X11 only, no Wayland yet, and the upstream project is WIP.",
+      "icon": "🖵",
+      "detect": { "which": "tuix", "paths": ["~/.cargo/bin/tuix"] },
+      "install": { "script": "apps/tuix/install.sh" },
+      "register": [
+        {
+          "id": "appstore-monitor-config",
+          "name": "Monitor Config",
+          "command": "tuix",
+          "icon": "🖵",
+          "menu": "system"
+        }
+      ]
+    },
+    {
+      "id": "bluetui",
+      "name": "Bluetooth Manager",
+      "description": "Scan, pair, connect, and trust Bluetooth devices from the terminal. Installs and enables bluez if needed.",
+      "icon": "🔵",
+      "detect": { "which": "bluetui", "paths": ["~/.cargo/bin/bluetui"] },
+      "install": { "script": "apps/bluetui/install.sh" },
+      "register": [
+        {
+          "id": "appstore-bluetooth-manager",
+          "name": "Bluetooth Manager",
+          "command": "bluetui",
+          "icon": "🔵",
+          "menu": "system"
+        }
+      ]
+    },
+    {
+      "id": "impala",
+      "name": "Wifi Settings",
+      "description": "Manage wifi (station and access-point mode, WPA Enterprise, QR sharing) from the terminal via iwd. May conflict with NetworkManager/wpa_supplicant if both manage wifi — install doesn't touch those for you.",
+      "icon": "📶",
+      "detect": { "which": "impala", "paths": ["~/.cargo/bin/impala"] },
+      "install": { "script": "apps/impala/install.sh" },
+      "register": [
+        {
+          "id": "appstore-wifi-settings",
+          "name": "Wifi Settings",
+          "command": "impala",
+          "icon": "📶",
+          "menu": "system"
+        }
+      ]
+    },
+    {
+      "id": "caps-log",
+      "name": "Captain's Log",
+      "description": "Terminal journaling tool — daily Markdown entries, tags/sections, calendar view, optional git-backed sync and AES encryption. Builds from source for reliability across distros.",
+      "icon": "📖",
+      "detect": { "which": "caps-log" },
+      "install": { "script": "apps/caps-log/install.sh" },
+      "register": [
+        {
+          "id": "appstore-captains-log",
+          "name": "Captain's Log",
+          "command": "caps-log",
+          "icon": "📖",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "emu2",
+      "name": "DosEmu",
+      "description": "Simple x86/DOS emulator for the terminal (run old .exe/.com DOS software). Bring your own program — nothing is downloaded for you.",
+      "icon": "💾",
+      "detect": { "which": "emu2" },
+      "install": { "script": "apps/emu2/install.sh" },
+      "register": [
+        {
+          "id": "appstore-dosemu",
+          "name": "DosEmu",
+          "command": "read -e -p \"Path to DOS .exe/.com program: \" r; if [ -z \"$r\" ]; then echo \"No program path entered.\"; exit 1; fi; if [ ! -f \"$r\" ]; then echo \"File not found: $r\"; exit 1; fi; exec emu2 \"$r\"",
+          "icon": "💾",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "pass-cli",
+      "name": "Password Manager",
+      "description": "Local-first password/API-key manager with AES-256-GCM encryption, TUI mode, and TOTP support. Run 'pass-cli init' yourself to create a vault — nothing is pre-configured.",
+      "icon": "🔐",
+      "detect": { "which": "pass-cli", "paths": ["~/.local/bin/pass-cli"] },
+      "install": { "script": "apps/pass-cli/install.sh" },
+      "register": [
+        {
+          "id": "appstore-password-manager",
+          "name": "Password Manager",
+          "command": "pass-cli",
+          "icon": "🔐",
+          "menu": "system"
+        }
+      ]
+    },
+    {
+      "id": "doxx",
+      "name": "Word Viewer",
+      "description": "View, search, and export .docx files right in the terminal — tables, lists, equations, colors, no Office required.",
+      "icon": "📄",
+      "detect": { "which": "doxx", "paths": ["~/.cargo/bin/doxx", "~/.local/bin/doxx"] },
+      "install": { "script": "apps/doxx/install.sh" },
+      "register": [
+        {
+          "id": "appstore-word-viewer",
+          "name": "Word Viewer",
+          "command": "read -e -p \"Path to .docx file: \" r; if [ -z \"$r\" ]; then echo \"No file path entered.\"; exit 1; fi; if [ ! -f \"$r\" ]; then echo \"File not found: $r\"; exit 1; fi; exec doxx \"$r\"",
+          "icon": "📄",
+          "menu": "programs"
+        }
+      ]
     }
   ]
 }
