@@ -40,6 +40,57 @@
           "menu": "programs"
         }
       ]
+    },
+    {
+      "id": "gophertube",
+      "name": "GopherTube",
+      "description": "Terminal YouTube browser/player — search and watch without a browser. Installs mpv, chafa, and yt-dlp if needed.",
+      "icon": "📺",
+      "detect": { "which": "gophertube" },
+      "install": { "script": "apps/gophertube/install.sh" },
+      "register": [
+        {
+          "id": "appstore-gophertube",
+          "name": "GopherTube",
+          "command": "gophertube",
+          "icon": "📺",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "superfile",
+      "name": "Superfile",
+      "description": "Modern multi-panel terminal file manager with image preview and theming.",
+      "icon": "🗂",
+      "detect": { "which": "spf", "paths": ["~/.local/bin/spf"] },
+      "install": { "script": "apps/superfile/install.sh" },
+      "register": [
+        {
+          "id": "appstore-superfile",
+          "name": "Superfile",
+          "command": "spf",
+          "icon": "🗂",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "durdraw",
+      "name": "Durdraw",
+      "description": "Terminal ASCII/ANSI art editor with frame-based animation.",
+      "icon": "🎨",
+      "detect": { "which": "durdraw", "paths": ["~/.local/bin/durdraw"] },
+      "install": { "script": "apps/durdraw/install.sh" },
+      "register": [
+        {
+          "id": "appstore-durdraw",
+          "name": "Durdraw",
+          "command": "durdraw",
+          "icon": "🎨",
+          "menu": "programs"
+        }
+      ]
     }
   ]
 }
