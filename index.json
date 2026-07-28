@@ -43,7 +43,7 @@
     },
     {
       "id": "gophertube",
-      "name": "GopherTube",
+      "name": "GoTube",
       "description": "Terminal YouTube browser/player — search and watch without a browser. Installs mpv, chafa, and yt-dlp if needed.",
       "icon": "📺",
       "detect": { "which": "gophertube" },
@@ -51,7 +51,7 @@
       "register": [
         {
           "id": "appstore-gophertube",
-          "name": "GopherTube",
+          "name": "GoTube",
           "command": "gophertube",
           "icon": "📺",
           "menu": "programs"
@@ -60,24 +60,25 @@
     },
     {
       "id": "superfile",
-      "name": "Superfile",
-      "description": "Modern multi-panel terminal file manager with image preview and theming.",
+      "name": "SuperFile",
+      "description": "Modern multi-panel terminal file manager with image preview and theming. Replaces Files as your default file manager — Start menu, desktop icons, and \"open this folder\" all switch to it.",
       "icon": "🗂",
-      "detect": { "which": "spf", "paths": ["~/.local/bin/spf"] },
+      "detect": { "which": "spf", "paths": ["/usr/local/bin/spf", "~/.local/bin/spf"] },
       "install": { "script": "apps/superfile/install.sh" },
       "register": [
         {
           "id": "appstore-superfile",
-          "name": "Superfile",
+          "name": "SuperFile",
           "command": "spf",
           "icon": "🗂",
-          "menu": "programs"
+          "menu": "programs",
+          "set_role": "filemgr"
         }
       ]
     },
     {
       "id": "durdraw",
-      "name": "Durdraw",
+      "name": "Paint",
       "description": "Terminal ASCII/ANSI art editor with frame-based animation.",
       "icon": "🎨",
       "detect": { "which": "durdraw", "paths": ["~/.local/bin/durdraw"] },
@@ -85,7 +86,7 @@
       "register": [
         {
           "id": "appstore-durdraw",
-          "name": "Durdraw",
+          "name": "Paint",
           "command": "durdraw",
           "icon": "🎨",
           "menu": "programs"
@@ -230,7 +231,7 @@
     },
     {
       "id": "bluetui",
-      "name": "Bluetooth Manager",
+      "name": "Bluetooth Settings",
       "description": "Scan, pair, connect, and trust Bluetooth devices from the terminal. Installs and enables bluez if needed.",
       "icon": "🔵",
       "detect": { "which": "bluetui", "paths": ["~/.cargo/bin/bluetui"] },
@@ -238,7 +239,7 @@
       "register": [
         {
           "id": "appstore-bluetooth-manager",
-          "name": "Bluetooth Manager",
+          "name": "Bluetooth Settings",
           "command": "bluetui",
           "icon": "🔵",
           "menu": "system"
@@ -327,6 +328,74 @@
           "command": "read -e -p \"Path to .docx file: \" r; if [ -z \"$r\" ]; then echo \"No file path entered.\"; exit 1; fi; if [ ! -f \"$r\" ]; then echo \"File not found: $r\"; exit 1; fi; exec doxx \"$r\"",
           "icon": "📄",
           "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "posting",
+      "name": "posting",
+      "description": "TUI HTTP client for GET requests and more — Postman/Insomnia, but in your terminal. Installs uv (and Python 3.13 if needed) to run it.",
+      "icon": "📮",
+      "detect": { "which": "posting", "paths": ["~/.local/bin/posting"] },
+      "install": { "script": "apps/posting/install.sh" },
+      "register": [
+        {
+          "id": "appstore-posting",
+          "name": "posting",
+          "command": "posting",
+          "icon": "📮",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "oxker",
+      "name": "Docker Manager",
+      "description": "TUI for viewing and controlling Docker containers — logs, stats, start/stop/exec. Installs Docker itself if it isn't already present.",
+      "icon": "🐳",
+      "detect": { "which": "oxker", "paths": ["~/.local/bin/oxker"] },
+      "install": { "script": "apps/oxker/install.sh" },
+      "register": [
+        {
+          "id": "appstore-oxker-dockermgr",
+          "name": "Docker Manager",
+          "command": "oxker",
+          "icon": "🐳",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "sc-im",
+      "name": "Eksell",
+      "description": "Vim-like ncurses spreadsheet calculator — an \"Excel for the terminal.\" CSV/TSV/XLSX import and export.",
+      "icon": "📊",
+      "detect": { "which": "sc-im" },
+      "install": { "script": "apps/sc-im/install.sh" },
+      "register": [
+        {
+          "id": "appstore-scim-eksell",
+          "name": "Eksell",
+          "command": "sc-im",
+          "icon": "📊",
+          "menu": "programs"
+        }
+      ]
+    },
+    {
+      "id": "nemu",
+      "name": "nemu",
+      "description": "Ncurses interface for managing QEMU virtual machines — create, clone, snapshot, connect via VNC/SPICE. Installs QEMU itself if it isn't already present. Debian/Ubuntu only for now (builds from source).",
+      "icon": "🖥️",
+      "detect": { "which": "nemu" },
+      "install": { "script": "apps/nemu/install.sh" },
+      "register": [
+        {
+          "id": "appstore-nemu",
+          "name": "nemu",
+          "command": "nemu",
+          "icon": "🖥️",
+          "menu": "system"
         }
       ]
     }

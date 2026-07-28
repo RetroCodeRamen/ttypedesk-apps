@@ -28,7 +28,8 @@ The App Store fetches `index.json` from the repo root over plain HTTPS
           "name": "Start Menu label",
           "command": "shell command to run",
           "icon": "🌐",
-          "menu": "programs"
+          "menu": "programs",
+          "set_role": "filemgr"
         }
       ]
     }
@@ -47,9 +48,16 @@ The App Store fetches `index.json` from the repo root over plain HTTPS
   command. Print progress with `echo` as you go — it's shown live.
 - `register` — one or more launchers to add to Start ▸ Programs once
   `detect` reports success after an install. `id` should be a stable,
-  unique string you won't change later — the store uses it (and falls back
-  to matching on `name`) to avoid creating duplicate entries on repeat
-  installs.
+  unique string you won't change later — the store matches on it to update
+  the entry in place on repeat installs instead of duplicating it. If your
+  chosen `name` collides with some other program already on the user's
+  system, the store suffixes it (`Name-store`, `Name-store-2`, …) rather
+  than overwriting it.
+- `register[].set_role` (optional) — e.g. `"filemgr"`. Points the desktop's
+  corresponding default (Start menu entry, desktop icons, "open this
+  folder") at this program instead of the built-in one — a real swap, not
+  just an extra Programs entry. Valid values: `filemgr`, `editor`,
+  `browser`, `terminal`, `image`.
 
 ## Adding your own repo as a source
 
