@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate index.json
+        run: python3 -m json.tool index.json > /dev/null
+
+      - name: Check every catalog entry has an install script
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys
+          apps = json.load(open("index.json"))["apps"]
+          missing = [a["id"] for a in apps if not os.path.isfile(a["install"]["script"])]
+          if missing:
+              print("Missing install scripts for:", ", ".join(missing))
+              sys.exit(1)
+          EOF
+
+      - name: Shell-syntax-check every install script
+        run: |
+          status=0
+          for f in apps/*/install.sh; do
+            bash -n "$f" || status=1
+          done
+          exit $status
