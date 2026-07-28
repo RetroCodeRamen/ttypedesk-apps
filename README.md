@@ -72,3 +72,17 @@ In `~/.config/ttypedesk/config.json`, add to `app_sources`:
 
 Any public GitHub repo with an `index.json` at its root in this format
 works.
+
+## Versioning
+
+`MAJOR.MINOR.YYMMNN` — e.g. `0.1.260706`. `MAJOR.MINOR` lives in
+[VERSION](VERSION), bumped by hand; `YYMMNN` is computed by
+[scripts/version.sh](scripts/version.sh) (year, month, and a count of
+commits so far this calendar month).
+
+Every commit gets tagged automatically via a `post-commit` hook, once set
+up (one-time per clone):
+
+```bash
+git config core.hooksPath .githooks
+```
