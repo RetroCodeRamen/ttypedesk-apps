@@ -398,6 +398,24 @@
           "menu": "system"
         }
       ]
+    },
+    {
+      "id": "matrixchat",
+      "name": "Matrix Chat",
+      "description": "Federated Matrix messenger — login required, connects to any homeserver. Runs as a separate app via TTYPE Desk's out-of-process App SDK; builds from source via Go.",
+      "icon": "💬",
+      "detect": { "which": "matrixchat", "paths": ["~/go/bin/matrixchat"] },
+      "install": { "script": "apps/matrixchat/install.sh" },
+      "register": [
+        {
+          "id": "appstore-matrixchat",
+          "name": "Matrix Chat",
+          "command": "matrixchat",
+          "icon": "💬",
+          "menu": "programs",
+          "ext_app": true
+        }
+      ]
     }
   ]
 }

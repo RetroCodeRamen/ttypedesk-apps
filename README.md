@@ -58,6 +58,21 @@ The App Store fetches `index.json` from the repo root over plain HTTPS
   folder") at this program instead of the built-in one — a real swap, not
   just an extra Programs entry. Valid values: `filemgr`, `editor`,
   `browser`, `terminal`, `image`.
+- `register[].command` is always a plain command name/line — no launch-
+  action prefix syntax (`pty:`, etc). By default it runs as `$SHELL -c
+  "<command>"` in a normal terminal window, unless one of the two flags
+  below is set (at most one should be):
+  - `register[].bridge: true` — launches `command` through TTYPE Desk's
+    GUI-TUI Bridge instead: a real X11 app, half-block rendered as a
+    window like everything else. Use this when your app *is* an X11 GUI
+    program (none of this catalog's current entries need it — `browsh`
+    is already terminal-native, not an X11 app — but it's there for one
+    that does).
+  - `register[].ext_app: true` — launches `command` as an out-of-process
+    App SDK binary (NDJSON over stdio) instead. Use this when your app is
+    itself a TTYPE Desk app built to run standalone, not an arbitrary CLI
+    tool — see the `matrixchat` entry for a real example, including its
+    `apps/matrixchat/install.sh`.
 
 ## Adding your own repo as a source
 
